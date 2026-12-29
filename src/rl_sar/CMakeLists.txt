@@ -360,6 +360,8 @@ include_directories(
     library/core/inference_runtime
     library/core/logger
     fsm_robot
+    library/robot_sdk/im6014
+    library/robot_sdk/imu
 )
 
 # library for inference runtime
@@ -516,6 +518,17 @@ if(SYSTEM_TYPE STREQUAL "Linux")
             install(TARGETS rl_real_go2 DESTINATION lib/${PROJECT_NAME})
         endif()
     endif()
+endif()
+
+# executable for rl real mydog (自定义四足，IM6014 电机 + USB IMU)
+if(SYSTEM_TYPE STREQUAL "Linux")
+    add_executable(rl_real_mydog src/rl_real_mydog.cpp)
+    target_link_libraries(rl_real_mydog
+        rl_sdk
+        observation_buffer
+        ${YAML_CPP_LIBRARIES}
+        Threads::Threads
+    )
 endif()
 
 # executable for rl real g1
