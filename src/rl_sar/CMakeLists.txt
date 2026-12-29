@@ -522,7 +522,13 @@ endif()
 
 # executable for rl real mydog (自定义四足，IM6014 电机 + USB IMU)
 if(SYSTEM_TYPE STREQUAL "Linux")
-    add_executable(rl_real_mydog src/rl_real_mydog.cpp)
+    add_executable(rl_real_mydog
+    src/rl_real_mydog.cpp
+    library/robot_sdk/im6014/serial_port.cpp
+    library/robot_sdk/im6014/im6014_motor.cpp
+    library/robot_sdk/im6014/crc32.cpp
+    library/robot_sdk/imu/imu_driver.cpp
+)
     target_link_libraries(rl_real_mydog
         rl_sdk
         observation_buffer

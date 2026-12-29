@@ -19,6 +19,7 @@
 #include "fsm_lite3.hpp"
 #include "fsm_tita.hpp"
 #include "fsm_bpx.hpp"
+#include "fsm_dog.hpp"
 
 
 #endif // FSM_ALL_HPP

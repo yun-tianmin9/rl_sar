@@ -1,0 +1,38 @@
+# Copyright (c) 2024-2025 Ziqi Fan
+# SPDX-License-Identifier: Apache-2.0
+
+# 顶层 key 必须等于机器人名（命令行第 1 个参数）。dog = fsm_dog.hpp 里 GetType() 的返回值。
+dog:
+  dt: 0.005
+  decimation: 4
+  num_of_dofs: 12
+  wheel_indices: []
+
+  # 下面的顺序 = mjcf 的 <actuator> / <sensor> 顺序 = FL, FR, RL, RR（每腿 hip_roll / thigh_pitch / knee）
+  # 关节名与 mjcf / urdf 逐字一致；MuJoCo 路径不读名字，但保持一致便于对照。
+  fixed_kp: [80.0, 80.0, 80.0,
+             80.0, 80.0, 80.0,
+             80.0, 80.0, 80.0,
+             80.0, 80.0, 80.0]
+  fixed_kd: [3.0, 3.0, 3.0,
+             3.0, 3.0, 3.0,
+             3.0, 3.0, 3.0,
+             3.0, 3.0, 3.0]
+  # 与 urdf effort="34.4" / mjcf ctrlrange="-34.4 34.4" 一致
+  torque_limits: [34.4, 34.4, 34.4,
+                  34.4, 34.4, 34.4,
+                  34.4, 34.4, 34.4,
+                  34.4, 34.4, 34.4]
+  default_dof_pos: [ 0.00, 0.80, -1.50,
+                     0.00, 0.80, -1.50,
+                     0.00, 0.80, -1.50,
+                     0.00, 0.80, -1.50]
+  joint_names: ["FL_hip_joint", "FL_thigh_joint", "FL_calf_joint",
+                "FR_hip_joint", "FR_thigh_joint", "FR_calf_joint",
+                "RL_hip_joint", "RL_thigh_joint", "RL_calf_joint",
+                "RR_hip_joint", "RR_thigh_joint", "RR_calf_joint"]
+  joint_controller_names: ["FL_hip_controller", "FL_thigh_controller", "FL_calf_controller",
+                           "FR_hip_controller", "FR_thigh_controller", "FR_calf_controller",
+                           "RL_hip_controller", "RL_thigh_controller", "RL_calf_controller",
+                           "RR_hip_controller", "RR_thigh_controller", "RR_calf_controller"]
+  joint_mapping: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]

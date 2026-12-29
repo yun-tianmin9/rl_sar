@@ -3,8 +3,8 @@
 #include "serial_port.hpp"
 #include <fcntl.h>       // open()
 #include <unistd.h>      // read/write/close
-#include <termios.h>     // 串口参数
 #include <sys/ioctl.h>   // ioctl (TCGETS2/TCSETS2)
+#include <asm/termbits.h> // struct termios2、BOTHER、CBAUD（自定义波特率用）
 
 bool SerialPort::open(const std::string& device, uint32_t baud)
 {
@@ -36,7 +36,7 @@ bool SerialPort::open(const std::string& device, uint32_t baud)
         tio.c_cc[VTIME] = 0;
 
         ioctl(fd_, TCSETS2, &tio);       // 应用设置
-        tcflush(fd_, TCIOFLUSH);         // 清空收发缓冲区
+        ioctl(fd_, TCFLSH, TCIOFLUSH);         // 清空收发缓冲区
         return true;
     }
 
